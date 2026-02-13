@@ -15,15 +15,122 @@ html, body {
 }
 
 /* ===== TEST ELEMENTS ===== */
-.checkbox_test {
+.form_example {
     position: relative;
-    width: auto;
-    height: 36px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    top: 100px;
+    width: 300px;
+    height: 210px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px 3px #0002;
+}
+
+.form_example .formSection {
+    position: relative;
+    padding: 0 10px;
+    margin-bottom: 5px;
+    height: 30px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
+    gap: 5px;
+}
+
+.form_example .formSection.loginTitle {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    line-height: 50px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    display: block;
+}
+
+.form_example .formSection .formLabel {
+    position: relative;
+    width: 75px;
+    font-size: 14px;
+    align-content: center;
+}
+
+.form_example .formSection .formInput {
+    position: relative;
+    padding: 0 5px;
+    width: 190px;
+    border: 1px solid #6CF;
+    border-radius: 5px;
+}
+
+.form_example .formSection.termBox {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
     justify-content: flex-start;
     gap: 5px;
+}
+
+.form_example .formSection.termBox label {
+    font-size: 12px;
+    align-content: center;
+}
+
+.form_example .formSection .checkbox_container {
+    position: relative;
+    margin: auto 0;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.form_example .formSection.ctrlBox {
+    position: relative;
+    padding: 0 10px;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.form_example .formSection .formBtn {
+    width: 80px;
+    height: 36px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.individual_example,
+.dynamic_example {
+    position: relative;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    padding: 0 10px;
+    left: 0;
+    right: 0;
+    top: 150px;
+    width: 300px;
+    height: 50px;
+    box-shadow: 2px 2px 10px 3px #0002;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+}
+
+.individual_example .label,
+.dynamic_example .label {
+    width: 250px;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
 }
 
 .checkbox_container {
@@ -35,10 +142,11 @@ html, body {
     height: 30px;
 }
 
-.label_test {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
+/* ===== CUSTOMIZATION ===== */
+.form_example .checkbox_container .dbCheckBox {
+    --checkbox-border-radius: 5px !important;
+    padding: 2px !important;
+    border-width: 2px !important;
 }
 </style>
 
@@ -60,33 +168,38 @@ html, body {
 
 <body>
     <div class="content">
-        <form action="" method="post">
-            <div class="loginNameBox">
-                <label for="label_loginName">用户名：</label>
-                <input id="textbox_loginName" type="text" name="login_name" placeholder="请输入用户名">
-            </div>
-            <div class="termBox" style="display: flex; flex-wrap: nowrap; flex-direction: row; justify-content: flex-start; gap: 5px;">
-                <div class="checkbox_container"><input id="checkbox_term" type="checkbox" name="term"></div>
-                <label for="checkbox_term">同意条款</label>
-            </div>
-            <div class="checkbox_test">
-                <div class="checkbox_container">
-                    <div class="dbCheckBox" name="checkbox_test">
-                        <div class="indicator">
-                            <div class="filler"></div>
-                        </div>
-                        <input type="checkbox" name="checkbox_test" data-customized="true">
-                    </div>
+        <div class="form_example">
+            <form action="" method="post">
+                <div class="formSection loginTitle">Login</div>
+                <div class="formSection loginNameBox">
+                    <label class="formLabel" for="textbox_loginName">Username:</label>
+                    <input class="formInput" id="textbox_loginName" type="text" name="login_name" placeholder="Enter Username">
                 </div>
-                <div class="label_test">测试选项对应内容</div>
-            </div>
-            <input type="submit" value="提交">
-        </form>
+                <div class="formSection loginPassBox">
+                    <label class="formLabel" for="textbox_loginPass">Password:</label>
+                    <input class="formInput" id="textbox_loginPass" type="password" name="login_pass" placeholder="Enter Password">
+                </div>
+                <div class="formSection termBox" style="display: flex; flex-wrap: nowrap; flex-direction: row; justify-content: flex-start; gap: 5px;">
+                    <div class="checkbox_container"><input id="checkbox_term" type="checkbox" name="term"></div>
+                    <label for="checkbox_term">Agree Terms (example: form submission)</label>
+                </div>
+                <div class="formSection ctrlBox">
+                    <input class="formBtn" type="submit" value="Login">
+                    <input class="formBtn" type="reset" value="Cancel">
+                </div>
+            </form>
+        </div>
 
-        <div class="checkbox_test">
-            <div id="testDynamic" class="checkbox_container">
+        <div class="individual_example">
+            <div class="checkbox_container">
+                <input type="checkbox" name="checkbox_test">
             </div>
-            <div class="label_test">测试动态添加</div>
+            <div class="label">example: static checkbox customization</div>            
+        </div>
+
+        <div class="dynamic_example">
+            <div id="testDynamic" class="checkbox_container"></div>
+            <div class="label">example: real-time customization for dynamic injected checkbox</div>
         </div>
     </div>
 </body>

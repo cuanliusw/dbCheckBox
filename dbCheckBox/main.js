@@ -6,7 +6,8 @@
         let thisMod = new Object();
 
         let _config = {
-            version: '1.01.01',
+            selector: 'input[type="checkbox"]:not([data-customized="true"])',
+            version: '1.01.01'
         }
 
         let _data = {
@@ -48,11 +49,11 @@
             // clear non-element node
             if (node.nodeType !== Node.ELEMENT_NODE) return;
             // monitor mutation element itself
-            if (node.matches && node.matches('input[type="checkbox"]:not([data-customized="true"])')) customizeElement(node);
+            if (node.matches && node.matches(_config.selector)) customizeElement(node);
             // monitor mutation element nasted child nodes
             if (node.querySelectorAll) {
-            // 使用 Array.from 避免实时 NodeList 变化问题
-                checkboxes = Array.from(node.querySelectorAll('input[type="checkbox"]:not([data-customized="true"])'));
+            // fetch all checkbox element
+                checkboxes = Array.from(node.querySelectorAll(_config.selector));
                 checkboxes.forEach(function(ele) {
                     customizeElement(ele);
                 });
@@ -62,7 +63,7 @@
         function enableEvent () {
             let checkboxes = null;
             // all static checkbox input element customization
-            checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"]:not([data-customized="true"])'));
+            checkboxes = Array.from(document.querySelectorAll(_config.selector));
             checkboxes.forEach(function(ele) {
                 customizeElement(ele);
             });

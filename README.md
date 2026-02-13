@@ -9,6 +9,7 @@
 - provides alternative checkbox style (larger box with check animation)
 - provides customization against static checkbox type input within HTML document (included in <body>) and dynamic checkbox type input that injected with JavaScript
 - provides both light and dark theme style for checkbox
+- inherits default checkbox identities and properties
 
 ## UPDATE:
 
