@@ -1,0 +1,69 @@
+/* dbCheckBox - style */
+:root {
+    --db-color-backcolor: #FFF;
+    --db-color-forecolor: #000;
+}
+
+[data-theme="light"] {
+    --db-color-backcolor: #FFF;
+    --db-color-forecolor: #000;
+}
+
+[data-theme="dark"] {
+    --db-color-backcolor: #000;
+    --db-color-forecolor: #FFF;
+}
+
+.dbCheckBox {
+    --checkbox-border-radius: 10px;
+    position: relative;
+    padding: 3px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--db-color-forecolor);
+    border-radius: var(--checkbox-border-radius);
+    background-color: var(--db-color-backcolor);
+    box-sizing: border-box;
+}
+
+.dbCheckBox input[type=checkbox] {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+
+.dbCheckBox:has(input[type=checkbox]:checked) .indicator .filler {
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    opacity: 1;
+}
+
+.dbCheckBox .indicator {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--checkbox-border-radius) / 2);
+    background-color: var(--db-color-backcolor);
+    overflow: hidden;
+}
+
+.dbCheckBox .indicator .filler {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    background-color: var(--db-color-forecolor);
+    border-radius: 50%;
+    opacity: 0;
+    transform: rotate(45deg);
+    transition-duration: 0.3s;
+    transition-property: opacity, left, top, width, height;
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+<script> window.dbHTMLPack = new Object(); </script>
+
+<link rel="stylesheet" href="dbCheckBox/main.css">
+<script src="dbCheckBox/main.js" data-root="dbHTMLPack" data-name="checkbox"></script>
+
+<style>
+html, body {
+  background-color: #FFF;
+}
+
+/* ===== TEST ELEMENTS ===== */
+.checkbox_test {
+    position: relative;
+    width: auto;
+    height: 36px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.checkbox_container {
+    position: relative;
+    margin: auto 0;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.label_test {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+}
+</style>
+
+<script>
+
+    window.onload = function () {
+        // initialize dbCheckBox module
+        dbHTMLPack.checkbox.Initialize();
+
+        // test dynamic checkbox customization
+        setTimeout(() => {
+            let testElement = document.getElementById('testDynamic');
+            testElement.innerHTML += '<input type="checkbox" id="test_dynamic_input" class="ddd" checked>';
+        }, 5000);
+    }
+</script>
+
+</head>
+
+<body>
+    <div class="content">
+        <form action="" method="post">
+            <div class="loginNameBox">
+                <label for="label_loginName">用户名：</label>
+                <input id="textbox_loginName" type="text" name="login_name" placeholder="请输入用户名">
+            </div>
+            <div class="termBox" style="display: flex; flex-wrap: nowrap; flex-direction: row; justify-content: flex-start; gap: 5px;">
+                <div class="checkbox_container"><input id="checkbox_term" type="checkbox" name="term"></div>
+                <label for="checkbox_term">同意条款</label>
+            </div>
+            <div class="checkbox_test">
+                <div class="checkbox_container">
+                    <div class="dbCheckBox" name="checkbox_test">
+                        <div class="indicator">
+                            <div class="filler"></div>
+                        </div>
+                        <input type="checkbox" name="checkbox_test" data-customized="true">
+                    </div>
+                </div>
+                <div class="label_test">测试选项对应内容</div>
+            </div>
+            <input type="submit" value="提交">
+        </form>
+
+        <div class="checkbox_test">
+            <div id="testDynamic" class="checkbox_container">
+            </div>
+            <div class="label_test">测试动态添加</div>
+        </div>
+    </div>
+</body>
+
+</html>
