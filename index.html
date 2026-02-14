@@ -11,7 +11,33 @@
 
 <style>
 html, body {
-  background-color: #FFF;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFF;
+}
+
+[data-theme="light"] {
+    background-color: #FFF;
+    color: #000;
+}
+
+[data-theme="dark"] {
+    background-color: #333;
+    color: #FFF;
+}
+
+.theme_setting {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: auto;
+    height: 30px;
+    display: flex;
+    gap: 5px;
+    flex-direction: row;
+    justify-content: flex-start;
 }
 
 /* ===== TEST ELEMENTS ===== */
@@ -25,6 +51,11 @@ html, body {
     height: 210px;
     border-radius: 10px;
     box-shadow: 2px 2px 10px 3px #0002;
+}
+
+[data-theme="dark"] .form_example {
+    background-color: #000;
+    box-shadow: 2px 2px 10px 3px #FFF2;
 }
 
 .form_example .formSection {
@@ -124,6 +155,12 @@ html, body {
     gap: 10px;
 }
 
+[data-theme="dark"] .individual_example,
+[data-theme="dark"] .dynamic_example {
+    background-color: #000;
+    box-shadow: 2px 2px 10px 3px #FFF2;
+}
+
 .individual_example .label,
 .dynamic_example .label {
     width: 250px;
@@ -161,12 +198,23 @@ html, body {
             let testElement = document.getElementById('testDynamic');
             testElement.innerHTML += '<input type="checkbox" id="test_dynamic_input" class="ddd" checked>';
         }, 5000);
+
+        // theme switch
+        document.getElementById('checkbox_theme').addEventListener('change', (e) => {
+            let theme = e.target.checked ? 'dark' : 'light';
+            document.body.dataset.theme = theme;
+            document.body.querySelector('.theme_setting .label').textContent = `theme: ${theme}`;
+        });
     }
 </script>
 
 </head>
 
-<body>
+<body data-theme="light">
+    <div class="theme_setting">
+        <div class="checkbox_container"><input id="checkbox_theme" type="checkbox" name="theme"></div>
+        <div class="label">theme: light</div>
+    </div>
     <div class="content">
         <div class="form_example">
             <form action="" method="post">
@@ -194,7 +242,7 @@ html, body {
             <div class="checkbox_container">
                 <input type="checkbox" name="checkbox_test">
             </div>
-            <div class="label">example: static checkbox customization</div>            
+            <div class="label">example: static checkbox customization</div>          
         </div>
 
         <div class="dynamic_example">
